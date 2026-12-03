@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://bd2y2bpthumuk"]
+
+[ext_resource type="Script" uid="uid://dhi3fw1m1ypm7" path="res://addons/calendar_time/ui/time_of_day/time_of_day_display.gd" id="1_pel0d"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/four_seasons/four_seasons_clock.tres" id="clk"]
+
+
+[node name="TimeOfDayDisplay" type="PanelContainer" node_paths=PackedStringArray("bg_rect", "time_of_day_label")]
+offset_right = 102.0
+offset_bottom = 27.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_pel0d")
+clock = ExtResource("clk")
+bg_rect = NodePath("ColorRect")
+time_of_day_label = NodePath("MarginContainer/Label")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 2
+color = Color(0.282353, 0.239216, 0.545098, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+text = "Time of Day"
+horizontal_alignment = 1

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EventDay" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/events/event_day.gd" id="1_g6sog"]
+
+[resource]
+script = ExtResource("1_g6sog")
+display_name = &"First Day of the Year"
+description = "New beginnings..."
+accent_color = Color(1, 1, 1, 1)
+metadata/_custom_type_script = ExtResource("1_g6sog")

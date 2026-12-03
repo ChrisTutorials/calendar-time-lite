@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameMonth" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/events/event_day.gd" id="1_ohnne"]
+[ext_resource type="Resource" path="../../assets/blood_moon_event.tres" id="2_blood"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/game_month.gd" id="3_70na8"]
+
+[resource]
+script = ExtResource("3_70na8")
+display_name = "Summer"
+days = 30
+event_days = Dictionary[int, ExtResource("1_ohnne")]({
+15: ExtResource("2_blood")
+})
+metadata/_custom_type_script = ExtResource("3_70na8")

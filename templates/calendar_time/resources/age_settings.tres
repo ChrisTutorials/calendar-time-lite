@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AgeSettings" load_steps=2 format=3 uid="uid://ep23escayeel"]
+
+[ext_resource type="Script" path="res://addons/calendar_time/ageing/age_settings.gd" id="1_mb2om"]
+
+[resource]
+resource_name = "Template Age Settings"
+script = ExtResource("1_mb2om")
+update_timing = 2
+interval_unit = 3
+intervals_per_age = 1.0
+allow_negative_age_changes = false

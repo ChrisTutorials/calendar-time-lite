@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GameCalendar" format=3 uid="uid://o3iaesecheh2"]
+
+[ext_resource type="Script" uid="uid://ctoisyyfp12fg" path="res://addons/calendar_time/game_time/game_calendar/game_calendar.gd" id="1_lcnhp"]
+[ext_resource type="Script" uid="uid://jj3i2kstp4ee" path="res://addons/calendar_time/game_time/time_units/time_scale.gd" id="2_h0jqt"]
+[ext_resource type="Script" uid="uid://b08vn80cfukmr" path="res://addons/calendar_time/game_time/time_units/game_year.gd" id="2_lcnhp"]
+[ext_resource type="Resource" uid="uid://dblxhk1jul1wa" path="res://templates/calendar_time/resources/four_seasons/four_seasons_year.tres" id="4_h0jqt"]
+[ext_resource type="Script" uid="uid://dllmhl1hvd04h" path="res://addons/calendar_time/game_time/time_of_day/time_of_day.gd" id="5_tod"]
+[ext_resource type="Resource" uid="uid://c74niqw11mctd" path="res://templates/calendar_time/resources/times_of_day/time_of_day_dawn.tres" id="6_dawn"]
+[ext_resource type="Resource" uid="uid://cmb6o3dr0658j" path="res://templates/calendar_time/resources/times_of_day/time_of_day_daytime.tres" id="7_day"]
+[ext_resource type="Resource" uid="uid://cf6smw00u0prt" path="res://templates/calendar_time/resources/times_of_day/time_of_day_dusk.tres" id="8_dusk"]
+[ext_resource type="Resource" uid="uid://bbwlqsuswi7cl" path="res://templates/calendar_time/resources/times_of_day/time_of_day_night.tres" id="9_night"]
+
+[sub_resource type="Resource" id="Resource_h0jqt"]
+script = ExtResource("2_h0jqt")
+
+[resource]
+script = ExtResource("1_lcnhp")
+display_name = &"Four Seasons"
+years = Array[ExtResource("2_lcnhp")]([ExtResource("4_h0jqt")])
+time_scale = SubResource("Resource_h0jqt")
+times_of_day = Array[ExtResource("5_tod")]([ExtResource("6_dawn"), ExtResource("7_day"), ExtResource("8_dusk"), ExtResource("9_night")])
+metadata/_custom_type_script = "uid://ctoisyyfp12fg"

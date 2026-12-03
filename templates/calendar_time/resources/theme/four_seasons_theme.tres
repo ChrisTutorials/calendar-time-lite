@@ -1,0 +1,495 @@
+[gd_resource type="Theme" format=3 uid="uid://cr51n4feeigxr"]
+
+[ext_resource type="Texture2D" uid="uid://8lk177irvs1h" path="res://templates/calendar_time/resources/theme/slider_grabber.svg" id="1_slider_grabber"]
+[ext_resource type="Texture2D" uid="uid://c1b2o7w3ldwxc" path="res://templates/calendar_time/resources/theme/slider_grabber_highlight.svg" id="2_slider_grabber_highlight"]
+[ext_resource type="Texture2D" uid="uid://2x252amc0nsy" path="res://templates/calendar_time/resources/theme/slider_grabber_disabled.svg" id="3_slider_grabber_disabled"]
+[ext_resource type="Texture2D" path="res://templates/calendar_time/resources/theme/calendar/spin_up.svg" id="4_spinup"]
+[ext_resource type="Texture2D" path="res://templates/calendar_time/resources/theme/calendar/spin_down.svg" id="5_spindown"]
+[ext_resource type="Texture2D" path="res://templates/calendar_time/resources/theme/calendar/tab_left.svg" id="6_tableft"]
+[ext_resource type="Texture2D" path="res://templates/calendar_time/resources/theme/calendar/tab_right.svg" id="7_tabright"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.075, 0.19, 0.23, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.055, 0.13, 0.17, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.38, 0.48, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.035, 0.09, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_grabber"]
+bg_color = Color(0.93, 0.72, 0.34, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+bg_color = Color(0.18, 0.5, 0.55, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_track"]
+bg_color = Color(0.025, 0.045, 0.07, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.04, 0.10, 0.14, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.38, 0.48, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_log_focus"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.035, 0.075, 0.11, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_log_panel"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.04, 0.065, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.38, 0.48, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_grabber"]
+bg_color = Color(0.24, 0.38, 0.48, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_track"]
+bg_color = Color(0.025, 0.045, 0.07, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="CalendarPanel"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.03, 0.065, 0.1, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.38, 0.48, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="CalendarCloseNormal"]
+
+[sub_resource type="StyleBoxFlat" id="CalendarCloseHover"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.075, 0.19, 0.23, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarClosePressed"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.035, 0.09, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarCloseFocus"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.055, 0.13, 0.17, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarTabUnselected"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.05, 0.1, 0.14, 0.96)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarTabHovered"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.075, 0.19, 0.23, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarTabSelected"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.075, 0.19, 0.23, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarTabFocus"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.055, 0.13, 0.17, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarTabBarBackground"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.02, 0.045, 0.07, 0.96)
+
+[sub_resource type="StyleBoxFlat" id="CalendarTabPanel"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.035, 0.075, 0.11, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.38, 0.48, 0.65)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="CalendarTreePanel"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.035, 0.075, 0.11, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.38, 0.48, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="CalendarTreeFocus"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.035, 0.075, 0.11, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="CalendarTreeTitle"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.1, 0.14, 0.98)
+border_width_bottom = 1
+border_color = Color(0.24, 0.38, 0.48, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="CalendarTreeSelected"]
+bg_color = Color(0.075, 0.19, 0.23, 0.45)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="CalendarTreeCursor"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="CalendarLineEditNormal"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.1, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.38, 0.48, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarLineEditFocus"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.1, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.78, 0.84, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="CalendarTooltipPanel"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.02, 0.045, 0.07, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.38, 0.48, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[resource]
+default_font_size = 16
+Button/colors/font_color = Color(0.9, 0.95, 0.98, 1)
+Button/colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+Button/colors/font_pressed_color = Color(0.42, 0.78, 0.84, 1)
+Button/font_sizes/font_size = 16
+Button/styles/focus = SubResource("StyleBoxFlat_button_hover")
+Button/styles/hover = SubResource("StyleBoxFlat_button_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_button_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+CalendarCloseButton/base_type = &"Button"
+CalendarCloseButton/colors/font_color = Color(0.62, 0.75, 0.82, 1)
+CalendarCloseButton/colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+CalendarCloseButton/colors/font_pressed_color = Color(0.42, 0.78, 0.84, 1)
+CalendarCloseButton/colors/font_focus_color = Color(1, 0.98, 0.9, 1)
+CalendarCloseButton/styles/focus = SubResource("CalendarCloseFocus")
+CalendarCloseButton/styles/hover = SubResource("CalendarCloseHover")
+CalendarCloseButton/styles/normal = SubResource("CalendarCloseNormal")
+CalendarCloseButton/styles/pressed = SubResource("CalendarClosePressed")
+CalendarEyebrow/base_type = &"Label"
+CalendarEyebrow/colors/font_color = Color(0.42, 0.78, 0.84, 1)
+CalendarEyebrow/font_sizes/font_size = 14
+CalendarGrid/base_type = &"Tree"
+CalendarGrid/colors/children_hl_line_color = Color(0.270588, 0.270588, 0.270588, 0)
+CalendarGrid/colors/font_color = Color(0.86, 0.93, 0.98, 1)
+CalendarGrid/colors/font_selected_color = Color(0.9, 0.95, 0.98, 1)
+CalendarGrid/colors/guide_color = Color(0.24, 0.38, 0.48, 0.35)
+CalendarGrid/colors/parent_hl_line_color = Color(0.270588, 0.270588, 0.270588, 0)
+CalendarGrid/colors/relationship_line_color = Color(0.270588, 0.270588, 0.270588, 0)
+CalendarGrid/colors/title_button_color = Color(0.62, 0.75, 0.82, 1)
+CalendarGrid/constants/draw_guides = 1
+CalendarGrid/constants/draw_relationship_lines = 0
+CalendarGrid/constants/h_separation = 4
+CalendarGrid/constants/icon_max_width = 20
+CalendarGrid/constants/inner_item_margin = 6
+CalendarGrid/constants/item_margin = 10
+CalendarGrid/font_sizes/font_size = 21
+CalendarGrid/font_sizes/title_button_font_size = 18
+CalendarGrid/styles/cursor = SubResource("CalendarTreeCursor")
+CalendarGrid/styles/cursor_unfocused = SubResource("CalendarTreeCursor")
+CalendarGrid/styles/focus = SubResource("CalendarTreeFocus")
+CalendarGrid/styles/panel = SubResource("CalendarTreePanel")
+CalendarGrid/styles/selected = SubResource("CalendarTreeSelected")
+CalendarGrid/styles/selected_focus = SubResource("CalendarTreeSelected")
+CalendarGrid/styles/title_button_hover = SubResource("CalendarTreeTitle")
+CalendarGrid/styles/title_button_normal = SubResource("CalendarTreeTitle")
+CalendarGrid/styles/title_button_pressed = SubResource("CalendarTreeTitle")
+CalendarMonthTabs/base_type = &"TabContainer"
+CalendarMonthTabs/colors/font_hovered_color = Color(0.9, 0.95, 0.98, 1)
+CalendarMonthTabs/colors/font_selected_color = Color(0.9, 0.95, 0.98, 1)
+CalendarMonthTabs/colors/font_unselected_color = Color(0.62, 0.75, 0.82, 1)
+CalendarMonthTabs/constants/side_margin = 4
+CalendarMonthTabs/font_sizes/font_size = 16
+CalendarMonthTabs/icons/decrement = ExtResource("6_tableft")
+CalendarMonthTabs/icons/decrement_highlight = ExtResource("6_tableft")
+CalendarMonthTabs/icons/increment = ExtResource("7_tabright")
+CalendarMonthTabs/icons/increment_highlight = ExtResource("7_tabright")
+CalendarMonthTabs/styles/panel = SubResource("CalendarTabPanel")
+CalendarMonthTabs/styles/tab_focus = SubResource("CalendarTabFocus")
+CalendarMonthTabs/styles/tab_hovered = SubResource("CalendarTabHovered")
+CalendarMonthTabs/styles/tab_selected = SubResource("CalendarTabSelected")
+CalendarMonthTabs/styles/tab_unselected = SubResource("CalendarTabUnselected")
+CalendarMonthTabs/styles/tabbar_background = SubResource("CalendarTabBarBackground")
+CalendarNavButton/base_type = &"Button"
+CalendarLiveDate/base_type = &"Label"
+CalendarLiveDate/colors/font_color = Color(1, 0.98, 0.9, 1)
+CalendarLiveDate/font_sizes/font_size = 17
+CalendarPanel/base_type = &"PanelContainer"
+CalendarPanel/styles/panel = SubResource("CalendarPanel")
+CalendarTitle/base_type = &"Label"
+CalendarTitle/colors/font_color = Color(0.9, 0.95, 0.98, 1)
+CalendarTitle/font_sizes/font_size = 28
+HSlider/icons/grabber = ExtResource("1_slider_grabber")
+HSlider/icons/grabber_disabled = ExtResource("3_slider_grabber_disabled")
+HSlider/icons/grabber_highlight = ExtResource("2_slider_grabber_highlight")
+HSlider/styles/grabber = SubResource("StyleBoxFlat_slider_grabber")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
+HSlider/styles/grabber_highlight = SubResource("StyleBoxFlat_slider_grabber")
+HSlider/styles/slider = SubResource("StyleBoxFlat_slider_track")
+Label/colors/font_color = Color(0.86, 0.93, 0.98, 1)
+LineEdit/colors/caret_color = Color(0.42, 0.78, 0.84, 1)
+LineEdit/colors/font_color = Color(0.86, 0.93, 0.98, 1)
+LineEdit/colors/font_placeholder_color = Color(0.62, 0.75, 0.82, 1)
+LineEdit/colors/selection_color = Color(0.075, 0.19, 0.23, 0.65)
+LineEdit/font_sizes/font_size = 16
+LineEdit/styles/focus = SubResource("CalendarLineEditFocus")
+LineEdit/styles/normal = SubResource("CalendarLineEditNormal")
+LineEdit/styles/read_only = SubResource("CalendarLineEditNormal")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
+RichTextLabel/colors/default_color = Color(0.82, 0.9, 0.96, 1)
+RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 0.45)
+RichTextLabel/constants/line_separation = 3
+RichTextLabel/styles/focus = SubResource("StyleBoxFlat_log_focus")
+RichTextLabel/styles/normal = SubResource("StyleBoxFlat_log_panel")
+SpinBox/icons/down = ExtResource("5_spindown")
+SpinBox/icons/up = ExtResource("4_spinup")
+TabContainer/styles/tabbar_background = null
+TooltipLabel/colors/font_color = Color(0.86, 0.93, 0.98, 1)
+TooltipLabel/font_sizes/font_size = 14
+TooltipPanel/styles/panel = SubResource("CalendarTooltipPanel")
+Tree/colors/children_hl_line_color = Color(0.270588, 0.270588, 0.270588, 0)
+Tree/colors/parent_hl_line_color = Color(0.270588, 0.270588, 0.270588, 0)
+Tree/colors/title_button_color = Color(1, 1, 1, 1)
+VBoxContainer/constants/separation = 8
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_button_hover")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_button_pressed")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll_track")

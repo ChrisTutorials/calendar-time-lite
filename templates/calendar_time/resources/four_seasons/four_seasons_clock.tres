@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GameClock" load_steps=4 format=3]
+
+[ext_resource type="Script" uid="uid://bjqsglt1pm21x" path="res://addons/calendar_time/game_time/state/game_clock.gd" id="1_clk"]
+[ext_resource type="Resource" uid="uid://o3iaesecheh2" path="res://templates/calendar_time/resources/four_seasons/four_seasons_calendar.tres" id="2_cal"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/four_seasons/four_seasons_age_service.tres" id="3_age"]
+
+[resource]
+script = ExtResource("1_clk")
+calendar = ExtResource("2_cal")
+age_service = ExtResource("3_age")
+metadata/_custom_type_script = ExtResource("1_clk")

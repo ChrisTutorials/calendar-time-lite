@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GameMonth" load_steps=3 format=3 uid="uid://6oslrqdb2v20"]
+
+[ext_resource type="Script" uid="uid://l7w01bt0158k" path="res://addons/calendar_time/game_time/time_units/game_month.gd" id="1_n1uby"]
+[ext_resource type="Script" uid="uid://c6q64808r8ll3" path="res://addons/calendar_time/game_time/events/event_day.gd" id="1_ou0nl"]
+
+[resource]
+script = ExtResource("1_n1uby")
+display_name = "Autumn"
+days = 30
+event_days = Dictionary[int, ExtResource("1_ou0nl")]({})
+metadata/_custom_type_script = ExtResource("1_n1uby")

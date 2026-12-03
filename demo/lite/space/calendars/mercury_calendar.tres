@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="GameCalendar" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/game_calendar/game_calendar.gd" id="1_cal"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/game_year.gd" id="2_year"]
+[ext_resource type="Resource" path="../settings/demo_year.tres" id="3_year"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/time_scale.gd" id="4_scale"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_of_day/time_of_day.gd" id="5_tod"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/times_of_day/time_of_day_dawn.tres" id="6_dawn"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/times_of_day/time_of_day_daytime.tres" id="7_day"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/times_of_day/time_of_day_dusk.tres" id="8_dusk"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/times_of_day/time_of_day_night.tres" id="9_night"]
+
+[sub_resource type="Resource" id="Scale"]
+script = ExtResource("4_scale")
+seconds_per_minute = 3519
+minutes_per_hour = 60
+hours_per_day = 24
+
+[resource]
+resource_name = "Mercury Calendar"
+script = ExtResource("1_cal")
+display_name = &"Mercury Calendar"
+years = Array[ExtResource("2_year")]([ExtResource("3_year")])
+days_per_week = 6
+start_day_of_week_index = 0
+time_scale = SubResource("Scale")
+times_of_day = Array[ExtResource("5_tod")]([ExtResource("6_dawn"), ExtResource("7_day"), ExtResource("8_dusk"), ExtResource("9_night")])

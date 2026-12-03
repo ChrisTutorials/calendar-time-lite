@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://c1st4rt3r5c3n3"]
+
+[ext_resource type="Script" uid="uid://cipo77e77t3cr" path="res://addons/calendar_time/game_time/state/time_host.gd" id="1_host"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/four_seasons/four_seasons_clock.tres" id="2_clk"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/default_time_scale.tres" id="3_scale"]
+[ext_resource type="PackedScene" path="res://templates/calendar_time/ui/date_time_display.tscn" id="4_dt"]
+[ext_resource type="PackedScene" path="res://templates/calendar_time/ui/time_of_day_display.tscn" id="5_tod"]
+[ext_resource type="Theme" path="res://addons/calendar_time/theme/calendar_lite_theme.tres" id="6_theme"]
+
+[node name="StarterClockScene" type="Node"]
+
+[node name="TimeHost" type="Node" parent="."]
+script = ExtResource("1_host")
+clocks = Array[GameClock]([ExtResource("2_clk")])
+time_scale = ExtResource("3_scale")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="HudRoot" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_theme")
+
+[node name="DateTimeDisplay" parent="Hud/HudRoot" instance=ExtResource("4_dt")]
+layout_mode = 1
+
+[node name="TimeOfDayDisplay" parent="Hud/HudRoot" instance=ExtResource("5_tod")]
+layout_mode = 1
+offset_top = 86.0

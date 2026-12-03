@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://d8f3h2nt6kqxz"]
+
+[ext_resource type="Script" uid="uid://cipo77e77t3cr" path="res://addons/calendar_time/game_time/state/time_host.gd" id="1_host"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/four_seasons/four_seasons_clock.tres" id="2_clk"]
+
+[node name="TimeHost" type="Node"]
+script = ExtResource("1_host")
+clocks = Array[GameClock]([ExtResource("2_clk")])

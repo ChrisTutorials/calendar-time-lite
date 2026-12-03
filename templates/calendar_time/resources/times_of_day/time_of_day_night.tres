@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TimeOfDay" format=3 uid="uid://bbwlqsuswi7cl"]
+
+[ext_resource type="Script" uid="uid://shpaimcuyyhk" path="res://addons/calendar_time/game_time/time_units/hours_time.gd" id="1_u3wom"]
+[ext_resource type="Script" uid="uid://dllmhl1hvd04h" path="res://addons/calendar_time/game_time/time_of_day/time_of_day.gd" id="1_vok1x"]
+[ext_resource type="Script" uid="uid://c6djqykslfy3m" path="res://addons/calendar_time/game_time/time_units/game_time_duration.gd" id="3_d0dyf"]
+
+[sub_resource type="Resource" id="Resource_t1njp"]
+script = ExtResource("1_u3wom")
+hours = 22
+
+[sub_resource type="Resource" id="Resource_wgnyn"]
+script = ExtResource("3_d0dyf")
+minutes = 30
+
+[resource]
+script = ExtResource("1_vok1x")
+display_name = &"Night"
+enter_time = SubResource("Resource_t1njp")
+transition_duration = SubResource("Resource_wgnyn")
+tint_color = Color(0.17627, 0.184286, 0.545098, 1)

@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3 uid="uid://dmjqw41tcfxom"]
+
+[ext_resource type="Script" uid="uid://b5tpbokxhl4vh" path="res://addons/calendar_time/ui/date_time/date_time_display.gd" id="1_hisjs"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/four_seasons/four_seasons_clock.tres" id="clk"]
+[ext_resource type="Resource" uid="uid://s6crhqnaxjux" path="res://templates/calendar_time/resources/format/minimal_name_time_format.tres" id="2_hisjs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_date"]
+font_size = 15
+font_color = Color(0.988235, 0.952941, 0.858824, 1)
+outline_size = 6
+outline_color = Color(0.117647, 0.0980392, 0.152941, 0.901961)
+
+[sub_resource type="LabelSettings" id="LabelSettings_time"]
+font_size = 13
+font_color = Color(0.988235, 0.952941, 0.858824, 1)
+outline_size = 6
+outline_color = Color(0.117647, 0.0980392, 0.152941, 0.901961)
+
+[node name="DialDateTimeDisplay" type="Control" node_paths=PackedStringArray("time_label", "date_label")]
+layout_mode = 3
+mouse_filter = 2
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20.0
+offset_top = 5.0
+offset_right = 150.0
+offset_bottom = 76.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_hisjs")
+time_format = ExtResource("2_hisjs")
+clock = ExtResource("clk")
+show_seconds = true
+time_label = NodePath("VBoxContainer/TimeLabel")
+date_label = NodePath("VBoxContainer/DateLabel")
+
+[node name="VBoxContainer" type="Control" parent="."]
+layout_mode = 1
+mouse_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DateLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 1
+mouse_filter = 2
+offset_top = 14.0
+offset_right = 130.0
+offset_bottom = 39.0
+text = "DATE"
+label_settings = SubResource("LabelSettings_date")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 1
+mouse_filter = 2
+offset_top = 40.0
+offset_right = 130.0
+offset_bottom = 63.0
+text = "TIME"
+label_settings = SubResource("LabelSettings_time")
+horizontal_alignment = 1
+vertical_alignment = 1

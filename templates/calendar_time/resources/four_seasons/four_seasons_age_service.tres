@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AgeService" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://bxor03l7xga0h" path="res://addons/calendar_time/ageing/age_service.gd" id="1_age"]
+[ext_resource type="Resource" path="res://templates/calendar_time/resources/age_settings.tres" id="2_set"]
+
+[resource]
+resource_name = "Four Seasons Age Service"
+script = ExtResource("1_age")
+age_settings = ExtResource("2_set")
+metadata/_custom_type_script = ExtResource("1_age")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TimeOfDay" format=3 uid="uid://cmb6o3dr0658j"]
+
+[ext_resource type="Script" uid="uid://dllmhl1hvd04h" path="res://addons/calendar_time/game_time/time_of_day/time_of_day.gd" id="1_piwjo"]
+[ext_resource type="Script" uid="uid://shpaimcuyyhk" path="res://addons/calendar_time/game_time/time_units/hours_time.gd" id="1_qkwd0"]
+[ext_resource type="Script" uid="uid://c6djqykslfy3m" path="res://addons/calendar_time/game_time/time_units/game_time_duration.gd" id="3_ombbg"]
+
+[sub_resource type="Resource" id="Resource_8b3y7"]
+script = ExtResource("1_qkwd0")
+hours = 8
+
+[sub_resource type="Resource" id="Resource_ek3vy"]
+script = ExtResource("3_ombbg")
+minutes = 30
+
+[resource]
+script = ExtResource("1_piwjo")
+display_name = &"Daytime"
+enter_time = SubResource("Resource_8b3y7")
+transition_duration = SubResource("Resource_ek3vy")
+tint_color = Color(0.167279, 0.555345, 0.542386, 1)

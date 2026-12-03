@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="GameClock" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/state/game_clock.gd" id="1_clock"]
+[ext_resource type="Resource" path="../calendars/saturn_calendar.tres" id="2_calendar"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/game_date.gd" id="3_date"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/hours_time.gd" id="4_time"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/date_time.gd" id="5_datetime"]
+
+[sub_resource type="Resource" id="EpochDate"]
+script = ExtResource("3_date")
+
+[sub_resource type="Resource" id="EpochTime"]
+script = ExtResource("4_time")
+hours = 16
+
+[sub_resource type="Resource" id="Epoch"]
+script = ExtResource("5_datetime")
+date = SubResource("EpochDate")
+time = SubResource("EpochTime")
+
+[resource]
+resource_name = "Saturn Clock"
+script = ExtResource("1_clock")
+calendar = ExtResource("2_calendar")
+epoch = SubResource("Epoch")
+speed_multiplier = 1.0

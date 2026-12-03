@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameYear" load_steps=7 format=3 uid="uid://dblxhk1jul1wa"]
+
+[ext_resource type="Script" uid="uid://b08vn80cfukmr" path="res://addons/calendar_time/game_time/time_units/game_year.gd" id="1_6am0u"]
+[ext_resource type="Script" uid="uid://l7w01bt0158k" path="res://addons/calendar_time/game_time/time_units/game_month.gd" id="2_xg14p"]
+[ext_resource type="Resource" uid="uid://dahdnj5k753wm" path="res://templates/calendar_time/resources/four_seasons/month_spring.tres" id="3_pjx46"]
+[ext_resource type="Resource" uid="uid://bqevs02454y4x" path="res://templates/calendar_time/resources/four_seasons/month_summer.tres" id="4_nrc5a"]
+[ext_resource type="Resource" uid="uid://6oslrqdb2v20" path="res://templates/calendar_time/resources/four_seasons/month_autumn.tres" id="5_st3fy"]
+[ext_resource type="Resource" uid="uid://dfhkp742lwg6d" path="res://templates/calendar_time/resources/four_seasons/month_winter.tres" id="6_v0ye6"]
+
+[resource]
+script = ExtResource("1_6am0u")
+months = Array[ExtResource("2_xg14p")]([ExtResource("3_pjx46"), ExtResource("4_nrc5a"), ExtResource("5_st3fy"), ExtResource("6_v0ye6")])
+metadata/_custom_type_script = ExtResource("1_6am0u")

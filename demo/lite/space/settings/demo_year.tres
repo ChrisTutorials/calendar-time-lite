@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameYear" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/game_year.gd" id="1_r4vdv"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/game_month.gd" id="2_npone"]
+[ext_resource type="Resource" path="months/demo_spring.tres" id="3_o1nmq"]
+[ext_resource type="Resource" path="months/demo_summer.tres" id="4_f68jg"]
+[ext_resource type="Resource" path="months/demo_autumn.tres" id="5_78cyk"]
+[ext_resource type="Resource" path="months/demo_winter.tres" id="6_3rdjt"]
+
+[resource]
+script = ExtResource("1_r4vdv")
+months = Array[ExtResource("2_npone")]([ExtResource("3_o1nmq"), ExtResource("4_f68jg"), ExtResource("5_78cyk"), ExtResource("6_3rdjt")])
+metadata/_custom_type_script = ExtResource("1_r4vdv")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameMonth" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/events/event_day.gd" id="1_i13gm"]
+[ext_resource type="Resource" path="../event_days/spring_festival.tres" id="2_ap8q3"]
+[ext_resource type="Script" path="res://addons/calendar_time/game_time/time_units/game_month.gd" id="2_w8l5s"]
+[ext_resource type="Resource" path="../event_days/first_day_of_the_year.tres" id="3_ap8q3"]
+
+[resource]
+script = ExtResource("2_w8l5s")
+display_name = "Spring"
+days = 30
+event_days = Dictionary[int, ExtResource("1_i13gm")]({
+1: ExtResource("3_ap8q3"),
+3: ExtResource("2_ap8q3")
+})
+metadata/_custom_type_script = "uid://l7w01bt0158k"

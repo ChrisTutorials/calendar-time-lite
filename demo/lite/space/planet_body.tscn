@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="planet_body.gd" id="1_body"]
+[ext_resource type="Shader" path="shaders/planet_surface.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="Surface"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/base_color = Color(0.3, 0.27, 0.24, 1)
+shader_parameter/accent_color = Color(0.62, 0.57, 0.5, 1)
+shader_parameter/atmosphere_color = Color(0.75, 0.66, 0.55, 1)
+shader_parameter/phase_tint = Color(1, 1, 1, 1)
+shader_parameter/day_mix = 1.0
+shader_parameter/seed = 0.0
+
+[sub_resource type="SphereMesh" id="Sphere"]
+radius = 1.0
+height = 2.0
+radial_segments = 64
+rings = 32
+material = SubResource("Surface")
+
+[sub_resource type="SphereShape3D" id="Hit"]
+radius = 1.02
+
+[sub_resource type="StandardMaterial3D" id="RingMaterial"]
+shading_mode = 0
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.55, 0.5, 0.4, 0.26)
+
+[sub_resource type="TorusMesh" id="RingMesh"]
+inner_radius = 1.39
+outer_radius = 1.51
+rings = 96
+ring_segments = 8
+material = SubResource("RingMaterial")
+
+[node name="SolarPlanetBody" type="Node3D"]
+script = ExtResource("1_body")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("Sphere")
+
+[node name="HoverArea" type="Area3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="HoverArea"]
+shape = SubResource("Hit")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+visible = false
+rotation_degrees = Vector3(18, 0, 14)
+cast_shadow = 0
+mesh = SubResource("RingMesh")

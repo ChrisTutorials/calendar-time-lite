@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TimeFormat" load_steps=2 format=3 uid="uid://s6crhqnaxjux"]
+
+[ext_resource type="Script" uid="uid://bnv6snwmtdoxs" path="res://addons/calendar_time/game_time/ui/time_format.gd" id="1_csp4j"]
+
+[resource]
+script = ExtResource("1_csp4j")
+seconds = "%02d"
+minutes = "%02d"
+hours = "%02d"
+day = "%01d"
+month = "%01d"
+year = "%01d"
+time_separator = " : "
+date_format = "{month_name} {day}"
+hours_time = "{hours}{time_separator}{minutes}{time_separator}{seconds}"
+date_time_format = "{day} / {month} / {year} {hours}{time_separator}{minutes}{time_separator}{seconds}"
+metadata/_custom_type_script = ExtResource("1_csp4j")

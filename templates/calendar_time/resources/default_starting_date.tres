@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DateTime" load_steps=6 format=3 uid="uid://b6lioeb7ha3cc"]
+
+[ext_resource type="Script" uid="uid://dt25th3axnvr1" path="res://addons/calendar_time/game_time/time_units/game_date.gd" id="1_erhvg"]
+[ext_resource type="Script" uid="uid://cvupoj4ce5o8v" path="res://addons/calendar_time/game_time/time_units/date_time.gd" id="2_dr4xq"]
+[ext_resource type="Script" uid="uid://shpaimcuyyhk" path="res://addons/calendar_time/game_time/time_units/hours_time.gd" id="3_1dih1"]
+
+[sub_resource type="Resource" id="Resource_kxfoi"]
+script = ExtResource("1_erhvg")
+day = 1
+month = 1
+year = 1
+
+[sub_resource type="Resource" id="Resource_3eu0r"]
+script = ExtResource("3_1dih1")
+hours = 0
+minutes = 0
+seconds = 0.0
+
+[resource]
+script = ExtResource("2_dr4xq")
+date = SubResource("Resource_kxfoi")
+time = SubResource("Resource_3eu0r")
