@@ -126,6 +126,12 @@ func _ready() -> void:
 	_compose_day_night_services()
 	_publish_initial_state()
 
+func _exit_tree() -> void:
+	for dnc in day_night_cycle_services:
+		if dnc != null:
+			dnc.reset()
+	day_night_cycle_services.clear()
+
 ## Build one DayNightCycleService per clock; each reads TODs from its own
 ## calendar (no TODs means an empty service).
 func _compose_day_night_services() -> void:

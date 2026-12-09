@@ -21,6 +21,10 @@ func _init(p_start_date: GameDate, p_days_change: int, p_calendar_structure: Cal
 ## Calculates an adjusted date using the stored calendar structure and this object's parameters.
 ## Returns and sets adjusted_date after calculation.
 func calculate_adjusted() -> GameDate:
+	if days_change == 0:
+		adjusted_date = GameDate.new(start_date.day, start_date.month, start_date.year)
+		_remaining = 0
+		return adjusted_date
 	_remaining = abs(days_change)
 	adjusted_date = start_date
 	_adjust_to_start_of_year()

@@ -107,9 +107,9 @@ The month-grid, time-dial, event-log and speed-control scenes are not in Lite.
 They ship in the full edition; their scripts are stripped from this package.
 
 For the fastest start, instance `templates/calendar_time/starter_clock_scene.tscn`
-instead of assembling the host and displays by hand: it contains `TimeHost`
-bound to the Four Seasons clock and `TimeScale`, plus both shipped display
-templates on a `CanvasLayer` with the starter theme.
+instead of assembling the host and displays by hand. It contains a `TimeHost`
+bound to the Four Seasons clock and `TimeScale`. It also contains both shipped
+display templates on a `CanvasLayer` with the starter theme.
 
 Add templates under a `CanvasLayer`.
 
@@ -117,8 +117,8 @@ Assign the same `my_clock.tres` to each display.
 
 Templates ship with a default clock for standalone use — override for your game.
 
-Keep one `GameClock` resource: display templates point at the Four Seasons
-starter clock by default; assigning your own clock means assigning it in
+Keep one `GameClock` resource. Display templates point at the Four Seasons
+starter clock by default. Assigning your own clock means assigning it in
 `TimeHost.clocks` and on every display that should share that timeline.
 
 ## How time flows (the short version)

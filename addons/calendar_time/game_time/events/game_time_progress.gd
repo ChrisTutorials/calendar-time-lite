@@ -26,7 +26,7 @@ var clock : GameClock :
 			if clock != null:
 				_disconnect_from_clock()
 			clock = value
-			if clock != null:
+			if clock != null and not is_finished:
 				clock.signal_bus.game_seconds_advanced.connect(_on_game_seconds_advanced)
 				clock.signal_bus.date_time_changed.connect(_on_date_time_changed)
 
@@ -88,7 +88,8 @@ func _disconnect_from_clock() -> void:
 		bus.date_time_changed.disconnect(_on_date_time_changed)
 
 func _on_game_seconds_advanced(_p_change : float, p_total : float) -> void:
-	update_progress(p_total)
+	if not is_finished:
+		update_progress(p_total)
 
 ## Re-anchor after jumps that skip game_seconds_advanced.
 ## Teleports and publish_current_state move the instant without the tick signal.

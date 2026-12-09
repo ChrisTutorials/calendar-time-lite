@@ -92,7 +92,12 @@ static func from_dict(dict: Dictionary) -> AgeState:
 func _on_state_registered(created_id: String, state : AgeState) -> void:
 	if created_id != parent_id:
 		return
-	coordinator.set_created(self, state.total)
+	if coordinator._would_create_cycle(self):
+		CalendarTimeLogger.error("AgeState", "Cycle detected when parent '%s' registered for state '%s'; refusing parent link." % [created_id, state_id])
+		coordinator._disconnect_registered(self)
+		return
+	if created == 0.0:
+		coordinator.set_created(self, state.total)
 	coordinator._connect_parent_propagation(self)
 	if coordinator._signal_bus.state_registered.is_connected(_on_state_registered):
 		coordinator._signal_bus.state_registered.disconnect(_on_state_registered)

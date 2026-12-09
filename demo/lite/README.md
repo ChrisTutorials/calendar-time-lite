@@ -1,8 +1,8 @@
 # Calendar Time Lite demo: solar system
 
-One `TimeHost` drives four `GameClock` resources, one per planet. Each planet
-keeps its own local day length, its surface shader responds to its own
-day/night phase, and an authored clock card shows that planet's time and phase.
+One `TimeHost` drives four `GameClock` resources, one per planet. Each planet keeps its own local day length.
+Its surface shader responds to its own day/night phase. An authored clock
+card shows that planet's time and phase.
 The scene is a wide shot of Mercury, Earth, Jupiter and Saturn.
 
 Start with [QUICKSTART.md](QUICKSTART.md) for the node tree and the Lite APIs.
@@ -10,8 +10,8 @@ Start with [QUICKSTART.md](QUICKSTART.md) for the node tree and the Lite APIs.
 ## Run it
 
 Open `demo/lite/space/solar_system.tscn` in Godot and press F6 (run current
-scene). Nothing else is required: the scene owns its camera, environment, HUD
-and input, and it does not depend on project settings, autoloads or a custom
+scene). Nothing else is required. The scene owns its camera, environment, HUD
+and input. It does not depend on project settings, autoloads or a custom
 InputMap.
 
 ## What to look at
@@ -45,7 +45,7 @@ by the plugin licence in `addons/calendar_time/license.md`.
 
 ## What the full edition adds
 
-The paid edition adds the calendar month-grid UI, the time dial, the event-log
-UI, playback speed controls, day-night lighting settings, the full-edition demo
-project, and the complete template set. The clock, calendar, phase, save/load
+The paid edition adds the calendar month-grid UI, the time dial, and the
+event-log UI. It also adds playback speed controls, day-night lighting
+settings, the full-edition demo project, and the complete template set. The clock, calendar, phase, save/load
 and card code you see here is the same core in both editions.

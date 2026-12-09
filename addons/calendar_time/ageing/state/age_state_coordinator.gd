@@ -57,16 +57,49 @@ func set_parent_id(state : AgeState, value : String) -> void:
 	_resolve_parent(state)
 
 func add_age(state : AgeState, amount : float) -> void:
-	set_current(state, state.current + amount)
-	set_total(state, state.total + amount)
+	if amount == 0.0:
+		return
+	var last_current := state.current
+	var last_total := state.total
+	state.current = last_current + amount
+	state.total = last_total + amount
+	var current_diff := state.current - last_current
+	_signal_bus.age_progressed.emit(state, state.current, current_diff)
+	if int(last_current) != int(state.current):
+		_signal_bus.age_reached.emit(state, state.current)
+	_signal_bus.total_age_progressed.emit(state, state.total)
+	if int(last_total) != int(state.total):
+		_signal_bus.total_age_reached.emit(state, state.total)
 
 func transfer_current(state : AgeState, value : float) -> void:
 	set_current(state, value)
+
+func _would_create_cycle(state : AgeState) -> bool:
+	var cursor_id : String = state.parent_id
+	var visited : Dictionary = {state.state_id: true}
+	while not cursor_id.is_empty():
+		if visited.has(cursor_id):
+			return true
+		visited[cursor_id] = true
+		var next_state := _registry.get_state(cursor_id)
+		if next_state == null or next_state.parent_id == next_state.state_id:
+			break
+		cursor_id = next_state.parent_id
+	return false
 
 func _resolve_parent(state : AgeState) -> void:
 	assert(not state.state_id.is_empty(), "Do not call before state_id is set.")
 	# No parent, or a self-cycle guard.
 	if state.parent_id == "" or state.parent_id == state.state_id:
+		_disconnect_parent_propagation(state)
+		_disconnect_registered(state)
+		return
+	if _registry == null:
+		return
+	if _would_create_cycle(state):
+		CalendarTimeLogger.error("AgeStateCoordinator", "Cycle detected in parent_id chain for state '%s' -> '%s'; refusing parent link." % [state.state_id, state.parent_id])
+		_disconnect_parent_propagation(state)
+		_disconnect_registered(state)
 		return
 
 	var parent_state := _registry.get_state(state.parent_id)

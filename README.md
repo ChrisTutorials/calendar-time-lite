@@ -1,6 +1,6 @@
 # Calendar Time Lite — Godot 4 Game Clock, Seasons & Crop Ageing
 
-**Free Lite edition of [Calendar Time](https://christutorials.com/plugins/calendar-time/) (`v2.1.2`) for Godot 4.5+ (2D & 3D).**
+**Free Lite edition of [Calendar Time](https://christutorials.com/plugins/calendar-time/) (`v2.1.3`) for Godot 4.5+ (2D & 3D).**
 
 One shared in-game clock (`GameClock`) driving custom calendars, seasons, festival event days, crop/machine ageing, day/night cycles, and deterministic save/load — in 100% readable GDScript.
 

@@ -1,5 +1,7 @@
 class_name DateChangeEvent
-extends Object
+extends RefCounted
+## Transient payload for `date_changed`: reference counted, so it is freed once
+## the emit returns and its handlers drop it. Handlers may retain it.
 
 ## The new calendar date after the transition.
 var new_date : GameDate

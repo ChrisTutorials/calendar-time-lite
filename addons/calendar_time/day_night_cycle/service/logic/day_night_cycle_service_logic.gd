@@ -20,11 +20,12 @@ func get_previous_time_of_day(p_tod : TimeOfDay) -> TimeOfDay:
 	if current_index < 0:
 		return null
 
-	if current_index == 0:
-		# Return last in array
-		return times_of_day.back()
+	for i in range(current_index - 1, -1, -1):
+		var candidate : TimeOfDay = times_of_day[i]
+		if candidate != null and candidate.validate():
+			return candidate
 
-	return times_of_day[current_index - 1]
+	return _last_valid_tod()
 
 ## Get the time of day that starts on or after the current p_date_time
 ## that comes before the next one that hasn't started yet

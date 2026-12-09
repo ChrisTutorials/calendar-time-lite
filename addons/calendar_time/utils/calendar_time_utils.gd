@@ -27,8 +27,10 @@ static func closest_index(values: Array[float], target: float) -> int:
 	if values.is_empty():
 		return 0
 	var closest_idx : int = 0
-	var min_diff : float = abs(values[0] - target)
-	for i in range(1, values.size()):
+	var min_diff : float = INF
+	for i in range(values.size()):
+		if is_nan(values[i]):
+			continue
 		var diff : float = abs(values[i] - target)
 		if diff < min_diff:
 			min_diff = diff

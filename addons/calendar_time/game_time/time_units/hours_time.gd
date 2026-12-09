@@ -48,6 +48,8 @@ static func from_game_seconds(p_seconds : float, time_scale : TimeScale) -> Hour
 	var remainder := fmod(p_seconds, time_scale.seconds_per_day)
 	if remainder < 0:
 		remainder += time_scale.seconds_per_day
+	if remainder >= time_scale.seconds_per_day:
+		remainder = 0.0
 	var hours := int(remainder / time_scale.seconds_per_hour)
 	remainder -= hours * time_scale.seconds_per_hour
 	var minutes := int(remainder / time_scale.seconds_per_minute)

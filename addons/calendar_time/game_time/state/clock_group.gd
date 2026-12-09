@@ -66,7 +66,9 @@ func load_all(p_data : Dictionary) -> void:
 	for clock in clocks:
 		if clock == null:
 			continue
-		clocks_by_id[String(clock.clock_id)] = clock
+		var id_str : String = String(clock.clock_id)
+		if not clocks_by_id.has(id_str):
+			clocks_by_id[id_str] = clock
 	for key in nested.keys():
 		if key is String or key is StringName:
 			var clock : GameClock = clocks_by_id.get(key)

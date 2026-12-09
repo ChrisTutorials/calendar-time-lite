@@ -154,8 +154,8 @@ else. Month grids, the time dial, the event log and speed controls are
 full-edition UI and are not in this package.
 
 `templates/calendar_time/starter_clock_scene.tscn` is the assembled
-starting point: a `TimeHost` bound to the Four Seasons clock and
-`default_time_scale.tres`, with the date/time and time-of-day displays
+starting point. A `TimeHost` is bound to the Four Seasons clock and
+`default_time_scale.tres`. The date/time and time-of-day displays are
 already instanced under a `CanvasLayer` and themed with
 `calendar_lite_theme.tres`. Duplicate it or point its `TimeHost.clocks`
 at your own `GameClock`.

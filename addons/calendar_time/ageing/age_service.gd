@@ -16,12 +16,15 @@ extends Resource
 ## route debug output. The setter migrates the registered AgeState to the new
 ## key. Set before handing the service to consumers so two services don't
 ## collide on one clock's registry.
+var _restoring_from_dict : bool = false
+
 @export var service_id : String = "age_service":
 	set(value):
 		if service_id == value:
 			return
 		service_id = value
-		_rebind_registry_key()
+		if not _restoring_from_dict:
+			_rebind_registry_key()
 
 func _rebind_registry_key() -> void:
 	if clock == null:
@@ -267,7 +270,9 @@ func from_dict(p_state : Dictionary) -> void:
 	# "service_id" so 1.x saves load transparently (MIGRATION.md §5).
 
 	var data := CalendarTimeUtils.migrate_legacy_id(p_state, Keys.SERVICE_ID, Keys.LEGACY_ID)
+	_restoring_from_dict = true
 	CalendarTimeStateSerializer.from_dict(self, data, Keys.get_keys())
+	_restoring_from_dict = false
 
 class Keys: # For serialization
 

@@ -56,8 +56,8 @@ func from_dict(p_state : Dictionary) -> bool:
 		CalendarTimeLogger.error("TimeSnapshot", "Missing required serialization_id key in dictionary for TimeSnapshot")
 		return false
 
-	serialization_id = data.get(Keys.SERIALIZATION_ID, "")
-	if serialization_id == "":
+	var resolved_serialization_id : String = str(data.get(Keys.SERIALIZATION_ID, ""))
+	if resolved_serialization_id == "":
 		CalendarTimeLogger.error("TimeSnapshot", "serialization_id is empty on %s" % self)
 		return false
 
@@ -73,6 +73,19 @@ func from_dict(p_state : Dictionary) -> bool:
 			+ "This save was written by a newer version of Calendar Time. Update the plugin to load it."
 		)
 		return false
+
+	# Reject payloads with no time field without mutating the DTO.
+
+	if not data.has(Keys.GAME_MICROSECONDS) and not data.has(Keys.GAME_SECONDS) and not data.has(Keys.GAME_TICKS):
+		CalendarTimeLogger.error(
+			"TimeSnapshot",
+			"Save payload has no time field (expected '%s', '%s', or '%s'). "
+			% [Keys.GAME_MICROSECONDS, Keys.GAME_SECONDS, Keys.GAME_TICKS]
+			+ "Rejecting payload — clock retains its current value."
+		)
+		return false
+
+	serialization_id = resolved_serialization_id
 
 	# Calendar identity mismatch means the calendar configuration changed since
 	# the save: elapsed microseconds stay valid, but the derived date may differ.
@@ -100,17 +113,6 @@ func from_dict(p_state : Dictionary) -> bool:
 		game_microseconds = CalendarTimeUtils.round_to_microseconds(float(data[Keys.GAME_SECONDS]))
 	elif data.has(Keys.GAME_TICKS):
 		game_microseconds = int(data[Keys.GAME_TICKS]) * CalendarTimeUtils.MICROSECONDS_PER_SECOND
-
-	# Reject payloads with no time field without mutating the DTO.
-
-	if not data.has(Keys.GAME_MICROSECONDS) and not data.has(Keys.GAME_SECONDS) and not data.has(Keys.GAME_TICKS):
-		CalendarTimeLogger.error(
-			"TimeSnapshot",
-			"Save payload has no time field (expected '%s', '%s', or '%s'). "
-			% [Keys.GAME_MICROSECONDS, Keys.GAME_SECONDS, Keys.GAME_TICKS]
-			+ "Rejecting payload — clock retains its current value."
-		)
-		return false
 
 	date_time = DateTime.new()
 	if data.has(Keys.DATE_TIME):

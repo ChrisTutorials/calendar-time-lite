@@ -66,6 +66,8 @@ func get_hours_time_from_seconds(p_game_seconds: float) -> HoursTime:
 	var total_seconds = fmod(p_game_seconds, time_scale.seconds_per_day)
 	if total_seconds < 0:
 		total_seconds += time_scale.seconds_per_day
+	if total_seconds >= time_scale.seconds_per_day:
+		total_seconds = 0.0
 
 	var hours: int = floor(total_seconds / (time_scale.minutes_per_hour * time_scale.seconds_per_minute))
 	var remaining_seconds_after_hours: float = total_seconds - (hours * time_scale.minutes_per_hour * time_scale.seconds_per_minute)
@@ -119,6 +121,9 @@ func get_date_time_from_seconds(p_seconds: float) -> DateTime:
 	while seconds_remainder < 0:
 		days_from_start -= 1
 		seconds_remainder += seconds_per_day
+	if seconds_remainder >= seconds_per_day:
+		days_from_start += 1
+		seconds_remainder = 0.0
 
 	var game_date = adjust_date(start_date, days_from_start)
 	var hours_time = get_hours_time_from_seconds(seconds_remainder)

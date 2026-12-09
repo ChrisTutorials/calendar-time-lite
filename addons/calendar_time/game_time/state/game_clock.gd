@@ -25,7 +25,8 @@ var current_microseconds : int = 0
 		if not is_finite(value):
 			CalendarTimeLogger.warn("GameClock", "GameClock.speed_multiplier received non-finite value %s. Ignoring." % str(value))
 			return
-		if is_equal_approx(speed_multiplier, value):
+		var crosses_zero := (speed_multiplier == 0.0) != (value == 0.0)
+		if not crosses_zero and is_equal_approx(speed_multiplier, value):
 			return
 		speed_multiplier = value
 		signal_bus.clock_speed_changed.emit(speed_multiplier)
@@ -54,7 +55,7 @@ var current_microseconds : int = 0
 	set(value):
 		persistent_id = value
 		# Re-resolve on next clock_id access.
-
+		_clock_id_explicit = false
 		_clock_id_resolved = &""
 
 ## Advanced: fixed, readable id for save files, e.g. cross-project references.
@@ -63,7 +64,7 @@ var current_microseconds : int = 0
 	set(value):
 		clock_id_override = value
 		# Re-resolve on next clock_id access.
-
+		_clock_id_explicit = false
 		_clock_id_resolved = &""
 
 ## Clock event bus, created eagerly so consumers can subscribe before the
