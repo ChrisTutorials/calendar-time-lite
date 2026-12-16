@@ -4,6 +4,13 @@
 
 One shared in-game clock (`GameClock`) driving custom calendars, seasons, festival event days, crop/machine ageing, day/night cycles, and deterministic save/load — in 100% readable GDScript.
 
+## Links, Demos & Full Edition
+
+- **Plugin Overview & Playable Web Demos:** [Calendar Time on ChrisTutorials.com](https://christutorials.com/plugins/calendar-time/)
+- **Setup Guides & GDScript API Reference:** [Calendar Time Docs](https://christutorials.com/docs/calendar-time/)
+- **Lite vs. Full Feature Comparison:** [Calendar Time Lite vs. Full](https://christutorials.com/articles/calendar-time-lite-vs-full/)
+- **Full Edition & Bundle Info:** [Get Calendar Time Full on ChrisTutorials.com](https://christutorials.com/plugins/calendar-time/) · [All-Plugins Bundle](https://christutorials.com/plugins/bundle/)
+
 <p align="center">
   <img src="https://christutorials.com/storefront/calendar-time/calendar-time-2d-day-night.gif" alt="Calendar Time for Godot 4: 2D village day/night cycle advancing on GameClock" width="640">
 </p>
@@ -11,7 +18,7 @@ One shared in-game clock (`GameClock`) driving custom calendars, seasons, festiv
 <p align="center">
   <a href="https://christutorials.com/docs/calendar-time/"><strong>Public Guides &amp; API Docs</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://chris-tutorials.itch.io/calendar-time-godot#game_drop"><strong>Play Free Browser Demo</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://chris-tutorials.itch.io/calendar-time-godot"><strong>Full Edition ($20 on itch.io)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://chris-tutorials.itch.io/calendar-time-godot"><strong>Full Edition</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://patreon.com/christutorials"><strong>Patreon Supporters</strong></a>
 </p>
 
@@ -26,11 +33,11 @@ One shared in-game clock (`GameClock`) driving custom calendars, seasons, festiv
 
 ---
 
-## Free Lite vs. Full Paid Edition ($20)
+## Free Lite vs. Full Edition
 
 This repository is an automated one-way release mirror of the verified **Free Lite** build from the main plugin repository.
 
-| Feature | Free Lite (this repo) | Full Paid Edition ($20) |
+| Feature | Free Lite (this repo) | Full Edition |
 |---|---|---|
 | Core GDScript runtime (`addons/calendar_time/`) | Included | Included |
 | `GameClock`, custom calendars, seasons, event days, `AgeComponent`, save/load | Included | Included |
@@ -57,15 +64,15 @@ This repository is an automated one-way release mirror of the verified **Free Li
 
 ---
 
-## Get the Full Edition or All 3 Godot 4 Plugins ($50 Bundle)
+## Get the Full Edition or All 3 Godot 4 Plugins
 
 <p align="center">
   <a href="https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar">
-    <img src="https://christutorials.com/storefront/bundle/godot-4-plugin-bundle-card.png" width="680" alt="Godot 4 Plugin Bundle: All 3 plugins (Grid Placement, Calendar Time, Item Vault) for $50 — save $20 (29% off)">
+    <img src="https://christutorials.com/storefront/bundle/godot-4-plugin-bundle-card.png" width="680" alt="Godot 4 Plugin Bundle: All 3 plugins (Grid Placement, Calendar Time, Item Vault)">
   </a>
 </p>
 
-- **Full Calendar Time ($20 on itch.io):** [chris-tutorials.itch.io/calendar-time-godot](https://chris-tutorials.itch.io/calendar-time-godot)
-- **All 3 Godot 4 Plugins Bundle ($50 — save $20, 29% off):** [Grid Placement + Calendar Time + Item Vault](https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar)
+- **Full Calendar Time:** [chris-tutorials.itch.io/calendar-time-godot](https://chris-tutorials.itch.io/calendar-time-godot)
+- **All 3 Godot 4 Plugins Bundle:** [Grid Placement + Calendar Time + Item Vault](https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar)
 - **Related Lite repos:** [Grid Placement Lite](https://github.com/ChrisTutorials/grid-placement-lite) · [Item Vault Lite](https://github.com/ChrisTutorials/item-vault-lite)
 - **Supporters (paid supporter tiers include download links on Patreon & YouTube Community Posts):** [Patreon](https://patreon.com/christutorials) · [YouTube Membership](https://www.youtube.com/c/ChrisTutorialsYT/join) ([Community Posts](https://www.youtube.com/@ChrisTutorialsYT/posts)) · [Ko-fi](https://ko-fi.com/christutorials)
