@@ -1,0 +1,32 @@
+{
+  "edition": "lite",
+  "version": "2.1.3",
+  "source_commit": "4c40428cd4f7d801c9659bd1622616bbd9011e9d",
+  "source_version": "v2.1.3",
+  "release_tag": "v2.1.3-lite",
+  "artifact": {
+    "format": "flat_zip",
+    "filename": "calendar_time_2.1.3_lite.zip",
+    "sha256": "5e7ae9b6d3ff457db0ae21d6ed295fbfe72ee345e45a8c5f5b1e38c69c8f5be3",
+    "bytes": 209093,
+    "files": 201,
+    "files_by_top_level": {
+      "addons": 130,
+      "demo": 38,
+      "templates": 33
+    },
+    "url": "https://github.com/ChrisTutorials/calendar-time-lite/releases/download/v2.1.3-lite/calendar_time_2.1.3_lite.zip"
+  },
+  "first_party_license": {
+    "name": "Chris' Tutorials Plugin Asset License v2",
+    "sha256": "cf74fe30f3364a902653384840a737a4229af5b14acca11819ce9966f6651d8c",
+    "archive_paths": [
+      "addons/calendar_time/license.md",
+      "templates/calendar_time/license.md",
+      "demo/lite/LICENSE.md"
+    ]
+  },
+  "third_party_notices": [
+    "demo/lite/space/art/henrysoftware/license.md"
+  ]
+}
