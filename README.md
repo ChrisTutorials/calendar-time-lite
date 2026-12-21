@@ -48,6 +48,10 @@ This repository is an automated one-way release mirror of the verified **Free Li
 
 ---
 
+### Upgrade to Full
+
+You can upgrade Calendar Time to Full in the same Godot project. Back up your project and close Godot. Replace `addons/calendar_time/` with the Full edition’s folder of the same name, then reopen Godot and let it reimport. Keep only one edition installed. See the [official Lite vs. Full guide](https://christutorials.com/articles/calendar-time-lite-vs-full/) for details.
+
 ## Quick Start
 
 1. Download the latest zip from **[Releases](https://github.com/ChrisTutorials/calendar-time-lite/releases)** (or copy `addons/calendar_time/` from this repo) into your Godot 4.4–4.8 project's `addons/` folder.
