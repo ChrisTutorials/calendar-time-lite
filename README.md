@@ -1,6 +1,6 @@
 # Calendar Time Lite — Godot 4 Game Clock, Seasons & Crop Ageing
 
-**Free Lite edition of [Calendar Time](https://christutorials.com/plugins/calendar-time/) (`v2.1.3`) for Godot 4.4–4.8 (2D & 3D).**
+**Free Lite edition of [Calendar Time](https://christutorials.com/plugins/calendar-time/) for Godot 4.4–4.8 (2D & 3D).**
 
 One shared in-game clock (`GameClock`) driving custom calendars, seasons, festival event days, crop/machine ageing, day/night cycles, and deterministic save/load — in 100% readable GDScript.
 
@@ -71,12 +71,12 @@ You can upgrade Calendar Time to Full in the same Godot project. Back up your pr
 ## Get the Full Edition or All 3 Godot 4 Plugins
 
 <p align="center">
-  <a href="https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar">
+  <a href="https://christutorials.com/plugins/bundle/">
     <img src="https://christutorials.com/storefront/bundle/godot-4-plugin-bundle-card.png" width="680" alt="Godot 4 Plugin Bundle: All 3 plugins (Grid Placement, Calendar Time, Item Vault)">
   </a>
 </p>
 
 - **Full Calendar Time:** [chris-tutorials.itch.io/calendar-time-godot](https://chris-tutorials.itch.io/calendar-time-godot)
-- **All 3 Godot 4 Plugins Bundle:** [Grid Placement + Calendar Time + Item Vault](https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar)
+- **All 3 Godot 4 Plugins Bundle:** [Grid Placement + Calendar Time + Item Vault](https://christutorials.com/plugins/bundle/)
 - **Related Lite repos:** [Grid Placement Lite](https://github.com/ChrisTutorials/grid-placement-lite) · [Item Vault Lite](https://github.com/ChrisTutorials/item-vault-lite)
-- **Supporters (paid supporter tiers include download links on Patreon & YouTube Community Posts):** [Patreon](https://patreon.com/christutorials) · [YouTube Membership](https://www.youtube.com/c/ChrisTutorialsYT/join) ([Community Posts](https://www.youtube.com/@ChrisTutorialsYT/posts)) · [Ko-fi](https://ko-fi.com/christutorials)
+- **Supporters (paid supporter tiers include download links on Patreon & YouTube Community Posts):** [Patreon](https://patreon.com/christutorials) · [YouTube Membership](https://www.youtube.com/@ChrisTutorialsYT/join) ([Community Posts](https://www.youtube.com/@ChrisTutorialsYT/posts)) · [Ko-fi](https://ko-fi.com/christutorials)
