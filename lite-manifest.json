@@ -1,21 +1,21 @@
 {
   "edition": "lite",
-  "version": "2.1.3",
-  "source_commit": "4c40428cd4f7d801c9659bd1622616bbd9011e9d",
-  "source_version": "v2.1.3",
-  "release_tag": "v2.1.3-lite",
+  "version": "2.2.0",
+  "source_commit": "618f7f11ead0baf9538bd21ee60b3cdf5c45ebb4",
+  "source_version": "v2.2.0",
+  "release_tag": "v2.2.0-lite",
   "artifact": {
     "format": "flat_zip",
-    "filename": "calendar_time_2.1.3_lite.zip",
-    "sha256": "5e7ae9b6d3ff457db0ae21d6ed295fbfe72ee345e45a8c5f5b1e38c69c8f5be3",
-    "bytes": 209093,
-    "files": 201,
+    "filename": "calendar_time_2.2.0_lite.zip",
+    "sha256": "ffb79d03d0ece318fea335e88b7ba2b6289463a3d6e5a5e9d55bf326fc503446",
+    "bytes": 255344,
+    "files": 224,
     "files_by_top_level": {
       "addons": 130,
       "demo": 38,
-      "templates": 33
+      "templates": 56
     },
-    "url": "https://github.com/ChrisTutorials/calendar-time-lite/releases/download/v2.1.3-lite/calendar_time_2.1.3_lite.zip"
+    "url": "https://github.com/ChrisTutorials/calendar-time-lite/releases/download/v2.2.0-lite/calendar_time_2.2.0_lite.zip"
   },
   "first_party_license": {
     "name": "Chris' Tutorials Plugin Asset License v2",
@@ -27,6 +27,7 @@
     ]
   },
   "third_party_notices": [
-    "demo/lite/space/art/henrysoftware/license.md"
+    "demo/lite/space/art/henrysoftware/license.md",
+    "templates/calendar_time/resources/theme/wood/ninja_adventure/LICENSE.txt"
   ]
 }
