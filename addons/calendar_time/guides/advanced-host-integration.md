@@ -35,14 +35,18 @@ has not materially changed since the save was written. Use the plugin
 fingerprint to check compatibility **before** touching the live clock:
 
 ```gdscript
-var saved_fingerprint: String = saved_state["calendar_config_fingerprint"]
-if not CalendarConfiguration.is_compatible_with(saved_fingerprint, game_clock.calendar):
+var saved_fingerprint: String = saved_state["calendar_configuration_hash"]
+if not game_clock.calendar.is_configuration_compatible(saved_fingerprint):
     push_error("Calendar configuration mismatch — refusing to restore saved clock.")
     return
 
 # Only now is it safe to mutate the live clock.
 game_clock.from_dict(saved_state["game_clock"])
 ```
+
+Save the fingerprint beside the clock snapshot with
+`game_clock.calendar.configuration_hash()`, matching the envelope in
+[Multi-clock Save Identity](./multi-clock-save-identity.md).
 
 This keeps the live clock untouched when the saved calendar is
 incompatible, instead of partially mutating it.

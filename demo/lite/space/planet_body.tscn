@@ -6,6 +6,7 @@
 [sub_resource type="ShaderMaterial" id="Surface"]
 resource_local_to_scene = true
 shader = ExtResource("2_shader")
+shader_parameter/visibility_fill = 0.18
 shader_parameter/base_color = Color(0.3, 0.27, 0.24, 1)
 shader_parameter/accent_color = Color(0.62, 0.57, 0.5, 1)
 shader_parameter/atmosphere_color = Color(0.75, 0.66, 0.55, 1)

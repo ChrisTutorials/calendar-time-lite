@@ -8,13 +8,9 @@ const ClockValidator := preload("res://addons/calendar_time/utils/clock_validato
 ## Date changes on this clock trigger randomized option selection.
 @export var clock : GameClock:
 	set(value):
-		if clock != null and clock.signal_bus.date_changed.is_connected(_on_date_changed):
-			clock.signal_bus.date_changed.disconnect(_on_date_changed)
-		
+		_disconnect_clock()
 		clock = value
-		
-		if clock != null:
-			clock.signal_bus.date_changed.connect(_on_date_changed)
+		_connect_clock()
 
 ## Whether a random option is allowed to be enabled even on event days
 @export var allow_on_event_days : bool = false
@@ -25,11 +21,26 @@ const ClockValidator := preload("res://addons/calendar_time/utils/clock_validato
 ## Random number generator used to weight option selection.
 var rng := RandomNumberGenerator.new()
 
+func _enter_tree() -> void:
+	_connect_clock()
+
 func _ready():
 	if not ClockValidator.validate_clock(clock, "DateChangeRandomizer '%s'" % name):
 		return
 	if select_on_ready:
 		act(clock.date_time().date)
+
+func _exit_tree() -> void:
+	_disconnect_clock()
+
+func _connect_clock() -> void:
+	if clock != null and is_inside_tree() and not is_queued_for_deletion():
+		if not clock.signal_bus.date_changed.is_connected(_on_date_changed):
+			clock.signal_bus.date_changed.connect(_on_date_changed)
+
+func _disconnect_clock() -> void:
+	if clock != null and clock.signal_bus.date_changed.is_connected(_on_date_changed):
+		clock.signal_bus.date_changed.disconnect(_on_date_changed)
 		
 ## Perform the randomized action for a given game date
 func act(p_date : GameDate) -> void:
@@ -96,6 +107,8 @@ func is_selection_allowed(new : GameDate) -> bool:
 		return false
 
 func _on_date_changed(event : DateChangeEvent) -> void:
+	if is_queued_for_deletion() or not is_inside_tree():
+		return
 	if not is_selection_allowed(event.new_date):
 		return
 	act(event.new_date)

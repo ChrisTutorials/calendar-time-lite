@@ -94,7 +94,7 @@ func _on_state_registered(created_id: String, state : AgeState) -> void:
 		return
 	if coordinator._would_create_cycle(self):
 		CalendarTimeLogger.error("AgeState", "Cycle detected when parent '%s' registered for state '%s'; refusing parent link." % [created_id, state_id])
-		coordinator._disconnect_registered(self)
+		coordinator._clear_rejected_parent(self)
 		return
 	if created == 0.0:
 		coordinator.set_created(self, state.total)

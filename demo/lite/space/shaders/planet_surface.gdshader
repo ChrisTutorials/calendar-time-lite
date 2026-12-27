@@ -15,6 +15,8 @@ uniform float banding : hint_range(0.0, 1.0) = 0.0;
 uniform float polar_strength : hint_range(0.0, 1.0) = 1.0;
 // A dimmed world steps out of the frame so the featured one leads.
 uniform float dim : hint_range(0.0, 1.0) = 1.0;
+// Restrained bounced light to keep the actual dark-side shape visible.
+uniform float visibility_fill : hint_range(0.0, 0.35) = 0.0;
 
 varying vec3 local_pos;
 
@@ -82,7 +84,8 @@ void fragment() {
 
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	vec3 emission = surface * phase_tint * 0.06;
-	emission += atmosphere_color * rim * (0.30 + 0.50 * day_mix);
+	emission += mix(surface, atmosphere_color, 0.25) * visibility_fill;
+	emission += atmosphere_color * rim * (0.37 + 0.43 * day_mix);
 	emission += surface * atmosphere_color * (1.0 - day_mix) * 0.06;
 
 	ALBEDO = albedo * dim;

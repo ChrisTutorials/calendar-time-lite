@@ -56,6 +56,47 @@ You can add nodes individually from the Add Child menu.
 
 The bundled scene is faster and wired correctly out of the box.
 
+#### Multiple time hosts
+
+Starter scene instances share one clock and signal bus.
+Advancing one host can advance the others.
+
+For separate runs, duplicate clocks before adding each host to the tree.
+Share the calendar only if you do not mutate it.
+
+Attach this script to a Node in your game scene. In the Inspector, assign the
+copied starter scene to `Host Scene`:
+
+```gdscript
+extends Node
+
+@export var host_scene: PackedScene
+
+func add_run_local_host() -> void:
+    var host := host_scene.instantiate() as TimeHost
+    var isolated_clocks: Array[GameClock] = []
+    for template_clock in host.clocks:
+        if template_clock != null:
+            var run_clock := template_clock.duplicate() as GameClock
+            run_clock.current_microseconds = 0
+            isolated_clocks.append(run_clock)
+    host.clocks = isolated_clocks
+    add_child(host)
+```
+
+This isolates time and clock signals. Use your game's start time in place of
+zero if needed. Bind UI and lighting to the run's clock, not the starter resource.
+
+Shallow duplication does not copy the clock's `AgeService`. If your game uses
+ageing, assign `run_clock.age_service = AgeService.new()` before adding the host.
+Use a distinct service per clock and bind ageing components to the run's clock.
+Do not reassign the starter clock's service.
+
+Clocks saved in the same host need unique IDs. Use distinct, stable
+`clock_id_override` values if the clocks must match across game sessions.
+You can also regenerate a persistent ID for each copy. Clear any inherited
+`clock_id_override` first, then call `run_clock.regenerate_persistent_id()`.
+
 ### 3. Configure the calendar
 
 A `GameCalendar` `.tres` defines the shape of your time: months, days, hours, and event days.
@@ -66,7 +107,8 @@ Create one:
    Resource…** → pick `GameCalendar` → save it as `my_game_calendar.tres`.
 2. Inside the calendar, add `GameYear` and `GameMonth` sub-resources.
 
-   Optionally set `TimeScale` for seconds per minute, hour, and day.
+   Under **Calendar Units → Time Scale**, set seconds per minute, minutes
+   per hour and hours per day. The calendar ignores **Delta Multiplier**.
 
 Don't want to build one from scratch? The plugin ships a `four_seasons`
 starter calendar in `templates/calendar_time/resources/four_seasons/` —
@@ -82,6 +124,10 @@ one runtime timeline. Author it once:
 3. Optionally set **`epoch`** to your calendar's epoch.
 4. Optionally assign an **`AgeService`** Resource if you use aging.
 
+For one clock’s rate, set **Speed Multiplier** (0 pauses it, 2 doubles it).
+Leave **Advanced - Inherited Visual Pace → Time Scale** unset. The host
+supplies it for animations, not clock advancement.
+
 Bind this same `my_clock.tres` everywhere: `TimeHost.clocks`, UI displays,
 `AgeComponent`s, lighting, and game code.
 
@@ -91,7 +137,9 @@ Select the `TimeHost` node (the root of the `default_time_host.tscn` scene
 you added). In the Inspector:
 
 - **`clocks`** → add your `my_clock.tres`
-- **`time_scale`** → your `TimeScale` bridge multiplier, or leave empty for the default 1000× bridge
+- **Host Pace → Time Scale → Delta Multiplier** sets the rate for all clocks.
+  This applies in Process and Physics Process modes. Leave Time Scale empty for
+  1000×. In Manual mode, you supply game time directly.
 
 Press **Play**. The host is now ticking every clock in `clocks`. You're done with
 setup.
@@ -168,7 +216,7 @@ Use `host.get_group_serializer()` for unified save/load.
 Saves are reorder-safe via stable `clock_id`.
 
 > **Tip:** Don't reach for multiple clocks unless you have a concrete
-> reason. A single clock with `time_scale` tweaks covers most pacing
+> reason. A single clock with `speed_multiplier` tweaks covers most pacing
 > needs. Multiple clocks add real complexity (event correlation, save
 > ordering, multi-clock UI). Start with one.
 

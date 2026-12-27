@@ -25,7 +25,7 @@ var current_microseconds : int = 0
 		if not is_finite(value):
 			CalendarTimeLogger.warn("GameClock", "GameClock.speed_multiplier received non-finite value %s. Ignoring." % str(value))
 			return
-		var crosses_zero := (speed_multiplier == 0.0) != (value == 0.0)
+		var crosses_zero := (speed_multiplier <= 0.0) != (value <= 0.0)
 		if not crosses_zero and is_equal_approx(speed_multiplier, value):
 			return
 		speed_multiplier = value
@@ -35,14 +35,16 @@ var current_microseconds : int = 0
 ## schema. Duplicate the bundled Four Seasons calendar to customize.
 @export var calendar : GameCalendar
 
-## Advanced: pacing read by animation consumers (flipper, emote bob, etc.),
-## not by advancement. The host propagates its own time scale; leave unset.
+@export_group("Advanced - Inherited visual pace")
+## Leave unset. TimeHost supplies this scale to animation consumers. It does
+## not advance this clock. Use [member speed_multiplier] for per-clock speed.
 @export var time_scale : TimeScale:
 	set(value):
 		time_scale = value
 		# Consumers poll `clock.time_scale.delta_multiplier` lazily; no
 		# separate signal is fanned out here.
 
+@export_group("")
 ## Optional start date; `date_time()` counts forward from here, making it the
 ## in-game "day one". Defaults to the calendar's epoch.
 @export var epoch : DateTime = DateTime.new()
@@ -316,6 +318,9 @@ func advance_scaled_microseconds(p_microseconds : int) -> void:
 ## Wind forward by float game-seconds, rounding at the seam. Thin wrapper over
 ## `advance_microseconds`, sharing the single emit path.
 func progress_time(p_seconds : float) -> void:
+	if not is_finite(p_seconds):
+		CalendarTimeLogger.warn("GameClock", "GameClock.progress_time received non-finite value %s. Ignoring." % str(p_seconds))
+		return
 	advance_microseconds(CalendarTimeUtils.round_to_microseconds(p_seconds))
 
 ## Advance to the next calendar day, optionally landing on a specific

@@ -16,12 +16,19 @@ const ClockValidator := preload("res://addons/calendar_time/utils/clock_validato
 		if clock != null:
 			if clock.signal_bus.time_of_day_changed.is_connected(_on_time_of_day_changed):
 				clock.signal_bus.time_of_day_changed.disconnect(_on_time_of_day_changed)
+			if clock.signal_bus.clock_state_loaded.is_connected(_on_clock_state_loaded):
+				clock.signal_bus.clock_state_loaded.disconnect(_on_clock_state_loaded)
 
 		clock = value
 
 		if clock != null:
 			if not clock.signal_bus.time_of_day_changed.is_connected(_on_time_of_day_changed):
 				clock.signal_bus.time_of_day_changed.connect(_on_time_of_day_changed)
+			# A save load restores the clock without emitting `time_of_day_changed`
+			# (`TimeHost.load_state` emits `clock_state_loaded` only). Subscribe so
+			# the display refreshes immediately on load even when the clock is paused.
+			if not clock.signal_bus.clock_state_loaded.is_connected(_on_clock_state_loaded):
+				clock.signal_bus.clock_state_loaded.connect(_on_clock_state_loaded)
 			# synchronize from current clock state without
 			# broadcasting to unrelated consumers. Read-only: computes
 			# the current time-of-day locally instead of commanding the
@@ -49,9 +56,15 @@ func _on_time_of_day_changed(p_tod : TimeOfDay, _p_last : TimeOfDay) -> void:
 			"TimeOfDayDisplay '%s' has no bg_rect. Set `bg_rect` in the inspector." % name
 		)
 		return
+	# Guard against null TimeOfDay payload (e.g. empty times_of_day or reload transition).
+	if p_tod == null:
+		return
 	# Set label text and colors
 	time_of_day_label.text = p_tod.display_name
 	bg_rect.color = p_tod.tint_color
+
+func _on_clock_state_loaded() -> void:
+	_sync_current_state()
 
 func _ready() -> void:
 	if not ClockValidator.validate_clock(clock, "TimeOfDayDisplay '%s'" % name):

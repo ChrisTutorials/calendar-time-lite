@@ -37,12 +37,15 @@ const CalendarConfiguration := preload("res://addons/calendar_time/game_time/gam
 		start_day_of_week_index = value
 		_invalidate_calendar_logic()
 
-## Defines the conversions between time units.
+@export_group("Calendar units")
+## Sets seconds per minute, minutes per hour and hours per day. The calendar
+## ignores Delta Multiplier. Set the rate on [member TimeHost.time_scale].
 @export var time_scale: TimeScale = TimeScale.new():
 	set(value):
 		time_scale = value
 		_invalidate_calendar_logic()
 
+@export_group("")
 ## Named phases of a day (dawn, day, dusk, night). Each `TimeOfDay` has an
 ## `HoursTime` enter-time; `DayNightCycleService` derives transitions from this
 ## list. Calendars own the schedule, so clocks sharing a calendar share phases.

@@ -64,7 +64,11 @@ func from_dict(p_state : Dictionary) -> bool:
 	# Unversioned payloads are legacy (version 0); future versions are rejected
 	# with an actionable diagnostic.
 
-	var saved_version : int = int(data.get(Keys.SCHEMA_VERSION_KEY, 0))
+	var raw_version : Variant = data.get(Keys.SCHEMA_VERSION_KEY, 0)
+	if not (raw_version is int or raw_version is float) or not is_finite(float(raw_version)):
+		CalendarTimeLogger.error("TimeSnapshot", "Save payload has invalid schema_version value '%s'. Rejecting payload." % str(raw_version))
+		return false
+	var saved_version : int = int(raw_version)
 	if saved_version > Keys.SCHEMA_VERSION:
 		CalendarTimeLogger.error(
 			"TimeSnapshot",
@@ -74,15 +78,41 @@ func from_dict(p_state : Dictionary) -> bool:
 		)
 		return false
 
-	# Reject payloads with no time field without mutating the DTO.
-
-	if not data.has(Keys.GAME_MICROSECONDS) and not data.has(Keys.GAME_SECONDS) and not data.has(Keys.GAME_TICKS):
+	# Validate time field and optional sub-dicts before mutating the DTO so
+	# corrupt payloads never crash or silently overwrite the clock with 0.
+	var parsed_microseconds : int = 0
+	if data.has(Keys.GAME_MICROSECONDS):
+		var raw_us : Variant = data[Keys.GAME_MICROSECONDS]
+		if not (raw_us is int or raw_us is float) or not is_finite(float(raw_us)):
+			CalendarTimeLogger.error("TimeSnapshot", "Save payload has invalid '%s' value '%s'. Rejecting payload." % [Keys.GAME_MICROSECONDS, str(raw_us)])
+			return false
+		parsed_microseconds = int(raw_us)
+	elif data.has(Keys.GAME_SECONDS):
+		var raw_secs : Variant = data[Keys.GAME_SECONDS]
+		if not (raw_secs is int or raw_secs is float) or not is_finite(float(raw_secs)):
+			CalendarTimeLogger.error("TimeSnapshot", "Save payload has invalid '%s' value '%s'. Rejecting payload." % [Keys.GAME_SECONDS, str(raw_secs)])
+			return false
+		parsed_microseconds = CalendarTimeUtils.round_to_microseconds(float(raw_secs))
+	elif data.has(Keys.GAME_TICKS):
+		var raw_ticks : Variant = data[Keys.GAME_TICKS]
+		if not (raw_ticks is int or raw_ticks is float) or not is_finite(float(raw_ticks)):
+			CalendarTimeLogger.error("TimeSnapshot", "Save payload has invalid '%s' value '%s'. Rejecting payload." % [Keys.GAME_TICKS, str(raw_ticks)])
+			return false
+		parsed_microseconds = int(raw_ticks) * CalendarTimeUtils.MICROSECONDS_PER_SECOND
+	else:
 		CalendarTimeLogger.error(
 			"TimeSnapshot",
 			"Save payload has no time field (expected '%s', '%s', or '%s'). "
 			% [Keys.GAME_MICROSECONDS, Keys.GAME_SECONDS, Keys.GAME_TICKS]
 			+ "Rejecting payload — clock retains its current value."
 		)
+		return false
+
+	if data.has(Keys.DATE_TIME) and not data[Keys.DATE_TIME] is Dictionary:
+		CalendarTimeLogger.error("TimeSnapshot", "Save payload has non-Dictionary '%s'. Rejecting payload." % Keys.DATE_TIME)
+		return false
+	if data.has(Keys.EPOCH) and not data[Keys.EPOCH] is Dictionary:
+		CalendarTimeLogger.error("TimeSnapshot", "Save payload has non-Dictionary '%s'. Rejecting payload." % Keys.EPOCH)
 		return false
 
 	serialization_id = resolved_serialization_id
@@ -92,27 +122,23 @@ func from_dict(p_state : Dictionary) -> bool:
 	# Warn and continue.
 
 	if data.has(Keys.CALENDAR_IDENTITY) and calendar != null:
-		var saved_identity : String = data[Keys.CALENDAR_IDENTITY]
-		var current_identity : String = calendar.get_config_identity()
-		if saved_identity != current_identity:
-			CalendarTimeLogger.warn(
-				"TimeSnapshot",
-				"Calendar configuration mismatch: save was written with identity '%s' "
-				% saved_identity
-				+ "but the current calendar has identity '%s'. " % current_identity
-				+ "The elapsed microsecond count is preserved, but the derived date "
-				+ "may differ from what was saved. If this is intentional, ignore this warning."
-			)
+		var raw_identity : Variant = data[Keys.CALENDAR_IDENTITY]
+		if raw_identity is String or raw_identity is StringName:
+			var saved_identity : String = String(raw_identity)
+			var current_identity : String = calendar.get_config_identity()
+			if saved_identity != current_identity:
+				CalendarTimeLogger.warn(
+					"TimeSnapshot",
+					"Calendar configuration mismatch: save was written with identity '%s' "
+					% saved_identity
+					+ "but the current calendar has identity '%s'. " % current_identity
+					+ "The elapsed microsecond count is preserved, but the derived date "
+					+ "may differ from what was saved. If this is intentional, ignore this warning."
+				)
 
 	# Canonical clock: prefer game_microseconds (v3+), migrating legacy
 	# game_seconds or whole-second game_ticks. See MIGRATION.md §5.
-
-	if data.has(Keys.GAME_MICROSECONDS):
-		game_microseconds = int(data[Keys.GAME_MICROSECONDS])
-	elif data.has(Keys.GAME_SECONDS):
-		game_microseconds = CalendarTimeUtils.round_to_microseconds(float(data[Keys.GAME_SECONDS]))
-	elif data.has(Keys.GAME_TICKS):
-		game_microseconds = int(data[Keys.GAME_TICKS]) * CalendarTimeUtils.MICROSECONDS_PER_SECOND
+	game_microseconds = parsed_microseconds
 
 	date_time = DateTime.new()
 	if data.has(Keys.DATE_TIME):

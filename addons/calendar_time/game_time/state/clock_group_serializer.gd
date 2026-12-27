@@ -163,11 +163,20 @@ func from_dict(data : Dictionary) -> Array[GameClock]:
 			continue
 		var resolved_clock : GameClock = null
 		if entry.has(CLOCK_ID):
-			var saved_id : String = entry[CLOCK_ID]
+			var raw_saved_id : Variant = entry[CLOCK_ID]
+			if not (raw_saved_id is String or raw_saved_id is StringName):
+				CalendarTimeLogger.warn(
+					"ClockGroupSerializer",
+					"Skipping saved clock with non-string clock_id '%s'." % str(raw_saved_id)
+				)
+				continue
+			var saved_id : String = String(raw_saved_id)
+			var raw_persistent_id : Variant = entry.get(PERSISTENT_ID, "")
+			var saved_persistent_id : String = String(raw_persistent_id) if (raw_persistent_id is String or raw_persistent_id is StringName) else ""
 			if clocks_by_id.has(saved_id):
 				resolved_clock = clocks_by_id[saved_id]
-			elif entry.has(PERSISTENT_ID) and not ambiguous_persistent_ids.has(entry[PERSISTENT_ID]) and clocks_by_persistent_id.has(entry[PERSISTENT_ID]):
-				resolved_clock = clocks_by_persistent_id[entry[PERSISTENT_ID]]
+			elif saved_persistent_id != "" and not ambiguous_persistent_ids.has(saved_persistent_id) and clocks_by_persistent_id.has(saved_persistent_id):
+				resolved_clock = clocks_by_persistent_id[saved_persistent_id]
 			elif clocks_by_legacy_id.has(saved_id):
 				resolved_clock = clocks_by_legacy_id[saved_id]
 			else:

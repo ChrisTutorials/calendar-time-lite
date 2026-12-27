@@ -60,7 +60,10 @@ func save_all() -> Dictionary:
 func load_all(p_data : Dictionary) -> void:
 	if clocks.is_empty() or p_data.is_empty():
 		return
-	var nested : Dictionary = p_data.get(save_key, {})
+	var raw_nested : Variant = p_data.get(save_key, null)
+	if not raw_nested is Dictionary:
+		return
+	var nested : Dictionary = raw_nested
 	# Build a per-id lookup so we can restore regardless of order.
 	var clocks_by_id : Dictionary = {}
 	for clock in clocks:
@@ -72,7 +75,7 @@ func load_all(p_data : Dictionary) -> void:
 	for key in nested.keys():
 		if key is String or key is StringName:
 			var clock : GameClock = clocks_by_id.get(key)
-			if clock != null:
+			if clock != null and nested[key] is Dictionary:
 				clock.from_dict(nested[key])
 
 ## Pump `delta_microseconds` of engine→game delta into every clock in

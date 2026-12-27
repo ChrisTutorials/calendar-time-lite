@@ -98,8 +98,7 @@ func _resolve_parent(state : AgeState) -> void:
 		return
 	if _would_create_cycle(state):
 		CalendarTimeLogger.error("AgeStateCoordinator", "Cycle detected in parent_id chain for state '%s' -> '%s'; refusing parent link." % [state.state_id, state.parent_id])
-		_disconnect_parent_propagation(state)
-		_disconnect_registered(state)
+		_clear_rejected_parent(state)
 		return
 
 	var parent_state := _registry.get_state(state.parent_id)
@@ -110,6 +109,12 @@ func _resolve_parent(state : AgeState) -> void:
 		_disconnect_registered(state)
 	else:
 		_connect_registered(state)
+
+## Drop a rejected edge from both subscriptions and serialized state.
+func _clear_rejected_parent(state : AgeState) -> void:
+	_disconnect_parent_propagation(state)
+	_disconnect_registered(state)
+	state.parent_id = ""
 
 ## Connects the child to the shared bus so it ages when its parent ages.
 ## Filters by parent id in AgeState._on_parent_age_progressed to avoid cross-talk.

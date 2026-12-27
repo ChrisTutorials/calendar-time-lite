@@ -50,9 +50,10 @@ func to_dict() -> Dictionary:
 func from_dict(data: Dictionary) -> bool:
 	if clock == null:
 		return false
-	var time_state_data: Dictionary = data.get(TIME_STATE, {})
-	if time_state_data.is_empty():
+	var raw_time_state: Variant = data.get(TIME_STATE, null)
+	if not raw_time_state is Dictionary or (raw_time_state as Dictionary).is_empty():
 		return false
+	var time_state_data: Dictionary = raw_time_state
 	var dto := _ensure_dto()
 	# A rejected payload (newer schema, missing serialization_id) leaves the
 	# clock untouched instead of overwriting it with the DTO's zero microseconds.

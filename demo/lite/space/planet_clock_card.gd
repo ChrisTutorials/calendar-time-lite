@@ -20,6 +20,21 @@ func _ready() -> void:
 	if node is SolarPlanetBody:
 		body = node as SolarPlanetBody
 		_name_label.text = body.display_name.to_upper()
+		_apply_world_identity()
+
+
+## A light echo of each world's atmosphere associates card and planet without
+## replacing its visible name or using color to encode the clock phase.
+func _apply_world_identity() -> void:
+	var ink := body.atmosphere_color.lerp(Color(0.94, 0.96, 1.0), 0.32)
+	_name_label.add_theme_color_override("font_color", ink)
+	var panel := (get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	panel.border_color = ink.darkened(0.22)
+	panel.border_width_left = 3
+	add_theme_stylebox_override("panel", panel)
+	var progress := (_bar.get_theme_stylebox("fill") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	progress.bg_color = ink
+	_bar.add_theme_stylebox_override("fill", progress)
 
 
 func _process(_delta : float) -> void:

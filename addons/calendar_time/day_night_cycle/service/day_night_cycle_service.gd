@@ -55,10 +55,10 @@ func _init(p_clock : GameClock = null) -> void:
 ## Disconnects from the source clock and clears derived state. Guarded so
 ## repeated rebinds never error.
 func reset() -> void:
+	_detach_transition_progress()
 	clock = null
 	time_of_day = null
 	last_time_of_day = null
-	transition_progress = null
 	if _logic != null:
 		_logic.calendar = null
 
@@ -131,9 +131,9 @@ func _recompute_time_of_day() -> void:
 ## nulls: consumers cache the last TOD and a null emit would start a
 ## transition with null settings.
 func _invalidate_state() -> void:
+	_detach_transition_progress()
 	time_of_day = null
 	last_time_of_day = null
-	transition_progress = null
 
 func _apply_time_of_day(p_new : TimeOfDay, p_last : TimeOfDay) -> void:
 	last_time_of_day = p_last
@@ -145,9 +145,18 @@ func _apply_time_of_day(p_new : TimeOfDay, p_last : TimeOfDay) -> void:
 	_set_transition_progress(time_of_day.create_transition_progress(clock))
 
 func _set_transition_progress(p_progress : GameTimeProgress) -> void:
+	if transition_progress != null and transition_progress != p_progress:
+		transition_progress.clock = null
 	transition_progress = p_progress
 	if clock != null:
 		clock.signal_bus.day_night_transition_progress_changed.emit(transition_progress)
+
+## Disconnects and clears the active transition progress so replaced, reset, or
+## reloaded transitions do not leak live listeners on `clock.signal_bus`.
+func _detach_transition_progress() -> void:
+	if transition_progress != null:
+		transition_progress.clock = null
+		transition_progress = null
 
 ## Keeps the logic's calendar in sync; it may only become available after binding.
 func _sync_calendar() -> void:

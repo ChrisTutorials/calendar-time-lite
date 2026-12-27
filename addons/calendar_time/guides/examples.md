@@ -83,6 +83,7 @@ func advance_to_tomorrow_morning() -> void:
 # Example: add a fixed span of game time to every clock driven by the host.
 func skip_24_hours_for_host() -> void:
     time_host.drive_seconds(86_400.0)
+```
 
 For deterministic integer-µs MANUAL mode examples, see
 [TimeScale & DriveMode](../guides/timescale-and-drive-modes.md).

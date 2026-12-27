@@ -31,9 +31,10 @@ enum DriveMode {
 	set(value):
 		clocks = value
 		_rebuild_clock_group()
-		if _ready_done:
+		if _ready_done and is_inside_tree():
 			_recompose_day_night_services()
 
+@export_group("Host pace")
 ## Game time per real time: `delta_multiplier` multiplies each engine frame's
 ## delta in PROCESS and PHYSICS_PROCESS modes (1000.0 = 1000 game seconds per
 ## real second). This is the host-wide rate; it does not change the calendar's
@@ -81,6 +82,8 @@ var _pending_delta_microseconds : float = 0.0
 
 func _enter_tree() -> void:
 	_ensure_save_facade()
+	if _ready_done and day_night_cycle_services.is_empty():
+		_recompose_day_night_services()
 
 ## Lazily build the ClockGroup and serializer for code-constructed and
 ## scene-placed hosts. Idempotent.
@@ -180,6 +183,8 @@ func load_state(data : Dictionary) -> void:
 		CalendarTimeLogger.error("TimeHost", "TimeHost.load_state called before _enter_tree wired the serializer.")
 		return
 	var restored : Array[GameClock] = group_serializer.from_dict(data)
+	if not restored.is_empty():
+		_pending_delta_microseconds = 0.0
 	for clock in restored:
 		clock.publish_state_loaded()
 
@@ -195,6 +200,9 @@ func drive_microseconds(p_microseconds : int) -> void:
 ## Drive every clock by float game-seconds, rounded once at the seam to the
 ## same clock-owned emit path as `drive_microseconds`.
 func drive_seconds(p_seconds : float) -> void:
+	if not is_finite(p_seconds):
+		CalendarTimeLogger.warn("TimeHost", "TimeHost.drive_seconds received non-finite value %s. Ignoring." % str(p_seconds))
+		return
 	drive_microseconds(CalendarTimeUtils.round_to_microseconds(p_seconds))
 
 func _process(delta : float) -> void:
@@ -219,7 +227,13 @@ func _advance_from_engine_delta(delta : float) -> void:
 		return
 	if multiplier <= 0.0:
 		return  # host-wide pause: no advancement
-	_pending_delta_microseconds += delta * multiplier * CalendarTimeUtils.MICROSECONDS_PER_SECOND
+	if not is_finite(delta) or delta <= 0.0:
+		return
+	var added_microseconds : float = delta * multiplier * CalendarTimeUtils.MICROSECONDS_PER_SECOND
+	if not is_finite(added_microseconds):
+		_pending_delta_microseconds = 0.0
+		return
+	_pending_delta_microseconds += added_microseconds
 	var delta_microseconds := int(floor(_pending_delta_microseconds))
 	_pending_delta_microseconds -= float(delta_microseconds)
 	if delta_microseconds > 0:

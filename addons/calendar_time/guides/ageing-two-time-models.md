@@ -74,9 +74,9 @@ produced the change. To get one callback per crossed day, drive the clock with
 `advance_through_microseconds()`. It emits a `date_changed` per boundary with
 `change` of `1` or `-1`.
 
-`DateChangeEvent`, `DateChangeSpawner`, `DateChangeRandomizer`, and
-`DateChangeRandomToggler` are ready-made nodes for common date-triggered
-behaviors.
+`DateChangeSpawner` and `DateChangeRandomToggler` are ready-made nodes for
+common date-triggered behaviors. `DateChangeRandomizer` is their abstract base.
+`DateChangeEvent` is the `date_changed` signal payload, not a node.
 
 ## Choosing between the models
 

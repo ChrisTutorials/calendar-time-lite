@@ -49,6 +49,29 @@ cards and HUD surfaces: deep navy panels, compact type, and button states. It
 uses the project's default font and references no font resources. The Lite
 demo uses it.
 
+## Pixel art themes
+
+The templates include two complete looks with the same type variations, so a
+scene built for one works with the other:
+
+- `templates/calendar_time/resources/theme/wood/wood_theme.tres`
+- `templates/calendar_time/resources/theme/cool_blue/cool_blue_theme.tres`
+
+Set either as the `theme` of your root `Control`, or as the project theme under
+**Project Settings > GUI > Theme > Custom**. Buttons, panels, sliders, tabs and
+labels follow it. `PlainButton`, `TitleBar`, `SignLabel`, `MutedLabel` and
+`DayLabel` are extra variations you can pick under **Theme Type Variation**.
+
+`templates/calendar_time/ui/almanac/almanac_calendar.tscn` is a full calendar
+page that takes its colours from the theme. Assign its `clock`. Both themes are
+drawn at one pixel per art pixel, so scale the control by whole numbers and use
+the Nearest texture filter. Call `fit_board()` to do that for the calendar.
+
+The season picture spreads your months evenly over spring, summer, autumn and
+winter. Set `month_seasons` to choose the season of each month yourself.
+
+Sources and licenses are in `templates/calendar_time/resources/theme/CREDITS.md`.
+
 ## Nodes you add to scenes
 
 | Node | Use it for | Key setup |
@@ -83,6 +106,12 @@ demo uses it.
 6. Assign that same `GameClock` to UI, lighting, aging components, and gameplay scripts that should share the timeline.
 
 The bundled `default_time_host.tscn` scene already points at `templates/calendar_time/resources/four_seasons/four_seasons_clock.tres`. For your game, duplicate that clock/calendar resource pair or create your own `GameClock` with a `GameCalendar`.
+
+### Multiple `default_time_host.tscn` instances (per-run isolation)
+
+The starter scene reuses one cached clock and signal bus across instances.
+For independent runs, follow the [run-local clock recipe](guides/start/getting-started.md#2-add-the-time-host-scene).
+Keep sharing one clock with consumers that belong to the same timeline.
 
 If you are unsure whether a feature should read Calendar Time, Godot `delta`, or
 your own ECS/fixed-step loop, start with
